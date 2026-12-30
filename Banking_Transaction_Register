@@ -7,12 +7,20 @@ struct Transaction {
 int main() {
     double balance, totalDeposits = 0.0, totalWithdrawals = 0.0;
     int n;
+    printf("Enter opening balance: ");
     scanf("%lf", &balance);
+    printf("Enter number of transactions: ");
     scanf("%d", &n);
-    struct Transaction t[n];
-    for (int i = 0; i < n; i++) {
-        scanf("%s %lf", t[i].type, &t[i].amount);
+    if (n <= 0) {
+        printf("No transactions to process.\n");
+        return 0;
     }
+    struct Transaction t[n];
+    printf("Enter each transaction (D amount or W amount):\n");
+    for (int i = 0; i < n; i++) {
+        scanf("%9s %lf", t[i].type, &t[i].amount);
+    }
+    printf("\nTransaction Register:\n");
     for (int i = 0; i < n; i++) {
         if (strcmp(t[i].type, "D") == 0) {
             balance += t[i].amount;

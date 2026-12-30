@@ -1,0 +1,35 @@
+#include <stdio.h>
+#include <string.h>
+struct Transaction {
+    char type[10];
+    double amount;
+};
+int main() {
+    double balance, totalDeposits = 0.0, totalWithdrawals = 0.0;
+    int n;
+    scanf("%lf", &balance);
+    scanf("%d", &n);
+    struct Transaction t[n];
+    for (int i = 0; i < n; i++) {
+        scanf("%s %lf", t[i].type, &t[i].amount);
+    }
+    for (int i = 0; i < n; i++) {
+        if (strcmp(t[i].type, "D") == 0) {
+            balance += t[i].amount;
+            totalDeposits += t[i].amount;
+            printf("%s %.2lf %.2lf\n", t[i].type, t[i].amount, balance);
+        } else if (strcmp(t[i].type, "W") == 0) {
+            if (t[i].amount <= balance) {
+                balance -= t[i].amount;
+                totalWithdrawals += t[i].amount;
+                printf("%s %.2lf %.2lf\n", t[i].type, t[i].amount, balance);
+            } else {
+                printf("%s %.2lf Declined\n", t[i].type, t[i].amount);
+            }
+        }
+    }
+    printf("Closing Balance: %.2lf\n", balance);
+    printf("Total Deposits: %.2lf\n", totalDeposits);
+    printf("Total Withdrawals: %.2lf\n", totalWithdrawals);
+    return 0;
+}
